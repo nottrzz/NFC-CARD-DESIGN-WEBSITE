@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5eedf">
+  <meta name="description" content="Tell Tony's New York Pizza in Bali how your visit went.">
+  <title>Tony's New York Pizza | Bali</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5eedf;
+      --red: #c92722;
+      --ink: #171512;
+      --white: #fff9ee;
+      --display: Impact, "Arial Narrow", sans-serif;
+      --body: Arial, Helvetica, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-width: 320px;
+      background: var(--paper);
+      scroll-behavior: auto;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100svh;
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .page-header,
+    .page-footer {
+      width: min(100% - 48px, 1240px);
+      margin-inline: auto;
+    }
+
+    .page-header {
+      min-height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--red);
+      font: 42px/0.85 var(--display);
+      letter-spacing: -0.035em;
+      text-decoration: none;
+    }
+
+    .brand:focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 4px;
+    }
+
+    .brand-note {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: right;
+    }
+
+    main {
+      min-height: calc(100svh - 144px);
+      display: grid;
+      place-items: center;
+      padding: 18px 24px;
+    }
+
+    .review-card {
+      width: min(1240px, 100%);
+      min-height: 580px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      overflow: hidden;
+      border: 2px solid var(--ink);
+      background: var(--red);
+      box-shadow: 9px 9px 0 var(--ink);
+    }
+
+    .pizza-photo {
+      min-width: 0;
+      min-height: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: var(--red);
+    }
+
+    .pizza-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .review-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: clamp(36px, 5vw, 72px);
+      color: var(--white);
+    }
+
+    h1 {
+      max-width: 8ch;
+      margin: 0;
+      font: 400 clamp(58px, 6.3vw, 86px)/0.88 var(--display);
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+
+    .intro {
+      max-width: 32ch;
+      margin: 26px 0 30px;
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    .review-link {
+      min-height: 58px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 22px;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: center;
+      text-decoration: none;
+      transition: transform 160ms ease, background-color 160ms ease, color 160ms ease;
+    }
+
+    .review-link:hover {
+      transform: translateY(-2px);
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .review-link:active {
+      transform: translateY(1px);
+    }
+
+    .review-link:focus-visible {
+      outline: 3px solid var(--white);
+      outline-offset: 4px;
+    }
+
+    .link-note {
+      margin: 16px 0 0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .page-footer {
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .review-card {
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .pizza-photo img {
+        aspect-ratio: 3 / 2;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page-header,
+      .page-footer {
+        width: min(100% - 36px, 520px);
+      }
+
+      .page-header {
+        min-height: 72px;
+      }
+
+      .brand {
+        font-size: 37px;
+      }
+
+      .brand-note {
+        font-size: 12px;
+      }
+
+      main {
+        min-height: auto;
+        padding: 16px 18px 28px;
+      }
+
+      .review-card {
+        width: min(520px, 100%);
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr);
+        box-shadow: 6px 6px 0 var(--ink);
+      }
+
+      .pizza-photo img {
+        height: clamp(220px, 36svh, 310px);
+        aspect-ratio: auto;
+        object-position: center 54%;
+      }
+
+      .review-copy {
+        padding: 28px 25px 30px;
+      }
+
+      h1 {
+        max-width: 10ch;
+        font-size: clamp(46px, 12vw, 64px);
+        line-height: 0.9;
+      }
+
+      .intro {
+        margin: 18px 0 22px;
+        font-size: 17px;
+      }
+
+      .review-link {
+        width: 100%;
+        min-height: 56px;
+      }
+
+      .page-footer {
+        min-height: 48px;
+        padding-block: 8px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .page-header,
+      .page-footer {
+        width: calc(100% - 28px);
+      }
+
+      main {
+        padding-inline: 14px;
+      }
+
+      .review-copy {
+        padding-inline: 20px;
+      }
+
+      h1 {
+        font-size: 44px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <a class="brand" href="https://tonysnewyorkpizza.co/" aria-label="Tony's New York Pizza home">Tony's</a>
+    <div class="brand-note">New York pizza<br>Bali</div>
+  </header>
+
+  <main>
+    <article class="review-card" aria-labelledby="page-title">
+      <div class="pizza-photo">
+        <img
+          src="pizza.png"
+          alt="Pepperoni pizza topped with basil on a wooden table"
+          width="723"
+          height="467"
+          fetchpriority="high">
+      </div>
+      <section class="review-copy">
+        <h1 id="page-title">New York pizza in Bali</h1>
+        <p class="intro">Tell us how your visit went. Your feedback helps us improve.</p>
+        <a
+          class="review-link"
+          href="https://search.google.com/local/writereview?placeid=ChIJeXIqRABJzC0R51Biz44XWO0"
+          target="_blank"
+          rel="noopener noreferrer">Write a Google review</a>
+        <p class="link-note">Opens Google Reviews in a new tab.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="page-footer">
+    <span>Tony's New York Pizza</span>
+    <span>Bali</span>
+  </footer>
+</body>
+</html>
